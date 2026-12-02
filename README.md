@@ -4,8 +4,8 @@ An end-to-end statistical analysis in **R** of how the geographic, demographic a
 
 The project has two parts:
 
-1. **Supervised learning** — predict whether Donald Trump won more than 50% of the Republican primary vote in a county (logistic regression with LASSO variable selection, Naïve Bayes, decision tree).
-2. **Unsupervised learning** — group the counties into demographic clusters with k-means and describe each cluster using economic indicators.
+1. **Supervised learning**: predict whether Donald Trump won more than 50% of the Republican primary vote in a county (logistic regression with LASSO variable selection, Naïve Bayes, decision tree).
+2. **Unsupervised learning**: group the counties into demographic clusters with k-means and describe each cluster using economic indicators.
 
 > This is the 2nd project for the course *Statistics for Business Analytics II* (MSc in Business Analytics, Athens University of Economics and Business). The full report is in [`report/Project_II_Report.pdf`](report/Project_II_Report.pdf).
 
@@ -14,13 +14,13 @@ The project has two parts:
 | | |
 |---|---|
 | Final dataset | 2,786 counties, 56 variables (44 states) |
-| Target | `trump_majority` — 1 if Trump's share of the Republican vote in the county was above 50% |
+| Target | `trump_majority`: 1 if Trump's share of the Republican vote in the county was above 50% |
 | Class balance | 63% No (1,766) / 37% Yes (1,020) |
 | Train / test split | 70 / 30, stratified (1,951 / 835 counties) |
 | Best classifier | LASSO-selected logistic regression |
 | Clusters | 5 demographic groups, average silhouette width 0.30 |
 
-### Classification — test-set performance
+### Classification: test-set performance
 
 | Model | Accuracy | Sensitivity | Specificity | AUC |
 |---|---|---|---|---|
@@ -39,7 +39,7 @@ All three models predict the "No" class better than the "Yes" class, which refle
 - Counties with a **higher share of residents aged 65 or over** were more likely to.
 - The decision tree's most important variables were region, the share of foreign-born residents (`POP645213`) and the Asian share (`RHI425214`).
 
-### Clustering — five types of U.S. county
+### Clustering: five types of U.S. county
 
 K-means (k = 5, 25 random starts, standardised variables) on 15 demographic variables. Cluster names are descriptive labels based on the cluster profiles.
 
