@@ -1,4 +1,4 @@
-# Classification and Clustering of U.S. Counties — 2016 Republican Primary
+# Classification and Clustering of U.S. Counties: 2016 Republican Primary
 
 An end-to-end statistical analysis in **R** of how the geographic, demographic and economic profile of a U.S. county relates to the 2016 Republican presidential primary result.
 
@@ -7,7 +7,7 @@ The project has two parts:
 1. **Supervised learning** — predict whether Donald Trump won more than 50% of the Republican primary vote in a county (logistic regression with LASSO variable selection, Naïve Bayes, decision tree).
 2. **Unsupervised learning** — group the counties into demographic clusters with k-means and describe each cluster using economic indicators.
 
-> Coursework for *Statistics for Business Analytics II* (MSc in Business Analytics, Athens University of Economics and Business). The full write-up is in [`report/Project_II_Report.pdf`](report/Project_II_Report.pdf).
+> This is the 2nd project for the course *Statistics for Business Analytics II* (MSc in Business Analytics, Athens University of Economics and Business). The full report is in [`report/Project_II_Report.pdf`](report/Project_II_Report.pdf).
 
 ## Key results
 
