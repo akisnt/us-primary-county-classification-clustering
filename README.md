@@ -4,10 +4,10 @@ An end-to-end statistical analysis in **R** of how the geographic, demographic a
 
 The project has two parts:
 
-1. **Supervised learning**: predict whether Donald Trump won more than 50% of the Republican primary vote in a county (logistic regression with LASSO variable selection, Naïve Bayes, decision tree).
-2. **Unsupervised learning**: group the counties into demographic clusters with k-means and describe each cluster using economic indicators.
+1. **Supervised learning** — predict whether Donald Trump won more than 50% of the Republican primary vote in a county (logistic regression with LASSO variable selection, Naïve Bayes, decision tree).
+2. **Unsupervised learning** — group the counties into demographic clusters with k-means and describe each cluster using economic indicators.
 
-> This is the 2nd project for the course *Statistics for Business Analytics II* (MSc in Business Analytics, Athens University of Economics and Business). The full report is in [`report/Project_II_Report.pdf`](report/Project_II_Report.pdf).
+This is the 2nd project for the course *Statistics for Business Analytics II* (MSc in Business Analytics, Athens University of Economics and Business). The full report is in [`report/Project_II_Report.pdf`](report/Project_II_Report.pdf).
 
 ## Key results
 
@@ -20,7 +20,7 @@ The project has two parts:
 | Best classifier | LASSO-selected logistic regression |
 | Clusters | 5 demographic groups, average silhouette width 0.30 |
 
-### Classification: test-set performance
+### Classification — test-set performance
 
 | Model | Accuracy | Sensitivity | Specificity | AUC |
 |---|---|---|---|---|
@@ -39,7 +39,7 @@ All three models predict the "No" class better than the "Yes" class, which refle
 - Counties with a **higher share of residents aged 65 or over** were more likely to.
 - The decision tree's most important variables were region, the share of foreign-born residents (`POP645213`) and the Asian share (`RHI425214`).
 
-### Clustering: five types of U.S. county
+### Clustering — five types of U.S. county
 
 K-means (k = 5, 25 random starts, standardised variables) on 15 demographic variables. Cluster names are descriptive labels based on the cluster profiles.
 
@@ -55,7 +55,7 @@ Removing three uninformative variables (`SEX255214`, `RHI525214`, `POP715213`) r
 
 ## Data
 
-The input is a single Excel workbook with three sheets (`data/raw/county_facts_and_votes_2016.xlsx`):
+The data comes from the public Kaggle dataset [2016 US Election](https://www.kaggle.com/benhamner/2016-us-election) (primary results plus U.S. Census county facts), supplied for the course as a single Excel workbook with three sheets (`data/raw/county_facts_and_votes_2016.xlsx`):
 
 | Sheet | Content |
 |---|---|
@@ -99,7 +99,7 @@ An inner join on FIPS leaves 2,786 counties. The 223 counties dropped by the joi
 - Alaska and Kansas are excluded because their results cannot be matched to counties.
 - The outcome is the share of the **Republican primary** vote only, not the general election.
 - Sensitivity is low (about 0.42 on the test set): the models are better at ruling out Trump-majority counties than at finding them.
-- The `county_facts` data variables come from different years (roughly 2007–2014), not all contemporary with the primary.
+- The `county_facts` variables come from different years (roughly 2007–2014), not all contemporary with the primary.
 
 ## Repository structure
 
@@ -130,7 +130,7 @@ Random seeds are fixed (`set.seed(42)`), so splits and clusters are reproducible
 
 ## Sources
 
-- County socioeconomic and primary results data: provided with the course.
+- Primary results and county socioeconomic data (U.S. Census): Kaggle, [2016 US Election](https://www.kaggle.com/benhamner/2016-us-election), by Ben Hamner. Provided for the course as an Excel workbook.
 - Connecticut and Massachusetts town-to-county tables (Massachusetts list derived from Wikipedia's *List of cities in Massachusetts*), Rhode Island towns from [LocalWiki](https://localwiki.org/ri/Cities_&_Towns), Vermont towns from [healthvermont.gov](https://www.healthvermont.gov/sites/default/files/documents/pdf/Towns%20by%20geographic%20area_COUNTY_DO_HSA.pdf).
 - Kuhn, M. (2008). *Building Predictive Models in R Using the caret Package.* Journal of Statistical Software, 28.
 
